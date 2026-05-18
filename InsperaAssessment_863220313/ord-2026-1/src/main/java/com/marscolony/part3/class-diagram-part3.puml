@@ -1,0 +1,51 @@
+@startuml class-diagram-part3
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam ranksep 75
+skinparam nodesep 80
+top to bottom direction
+
+abstract class AbstractCrisis {
+#getSpecialtyModifiers()
++getSeverity() 
+}
+
+class OxygenLeak {
+    #getSpecialtyModifiers()
+    +getSeverity()
+}
+
+class IsolationEvent {
+    #getSpecialtyModifiers()
+    +getSeverity()
+}
+
+class CrisisRegistry  {
+}
+
+
+class ColonyManagementException  {
+}
+
+interface IColonist
+
+OxygenLeak --|> AbstractCrisis
+IsolationEvent --|> AbstractCrisis
+
+AbstractCrisis ..right.> IColonist : "calls         \nreduceSanity()"
+
+CrisisRegistry o-- "0..*" AbstractCrisis : tracks by moduleId
+CrisisRegistry ..> ColonyManagementException : throws
+
+
+' Layout hints
+AbstractCrisis -[hidden]down- OxygenLeak
+AbstractCrisis -[hidden]down- IsolationEvent
+OxygenLeak -[hidden]right- IsolationEvent
+
+
+CrisisRegistry -[hidden]down- AbstractCrisis
+
+
+CrisisRegistry -[hidden]right- ColonyManagementException
+@enduml

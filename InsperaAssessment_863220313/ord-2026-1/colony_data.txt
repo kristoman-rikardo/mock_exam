@@ -1,0 +1,43 @@
+// Mars Colony Alpha - Initial Population and Crisis Report
+// Format: # SECTION followed by data lines
+
+# COLONISTS
+// id,name,specialty,sanity,moduleId
+C001,Alice Chen,ENGINEER,85,MODULE_A
+C002,Bob Martinez,PILOT,90,MODULE_A
+C003,Carol Williams,DOCTOR,80,MODULE_B
+C004,David Kim,BOTANIST,75,MODULE_B
+C005,Eva Schmidt,ENGINEER,88,MODULE_C
+C006,Frank O'Brien,PILOT,82,MODULE_C
+
+# CRISES
+// type,moduleId,severity,description
+OXYGEN_LEAK,MODULE_A,4,Minor leak in secondary valve
+ISOLATION_EVENT,MODULE_B,6,Communication blackout lasting 12 hours
+OXYGEN_LEAK,MODULE_C,7,Critical leak in main life support
+
+// Demonstrating colonist reassignment - Alice moves from MODULE_A to MODULE_B
+// This tests that the parser handles colonist transfers correctly
+# COLONISTS
+C001,Alice Chen,ENGINEER,85,MODULE_B
+
+// The following entries contain intentional errors for testing error handling:
+// These should be skipped by the parser, but processing should continue
+
+# COLONISTS
+// Missing fields (only 3 values instead of 5)
+BAD001,Missing,Fields
+// Invalid specialty name
+BAD002,Invalid Specialty,UNKNOWN_SPECIALTY,80,MODULE_A
+// Invalid sanity value (not a number)
+BAD003,Bad Sanity,ENGINEER,not_a_number,MODULE_A
+// Negative sanity value (will fail validation)
+BAD004,Negative Sanity,PILOT,-10,MODULE_A
+
+# CRISES
+// Unknown crisis type
+UNKNOWN_CRISIS_TYPE,MODULE_A,5,This crisis type doesn't exist
+// Missing severity value
+OXYGEN_LEAK,MODULE_B,Missing severity description
+// Invalid severity (not a number)
+ISOLATION_EVENT,MODULE_C,not_a_number,Invalid severity

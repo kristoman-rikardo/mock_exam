@@ -1,0 +1,2 @@
+# Ting å huske på
+- vi må skrive at å holde musa over en metode som implementeres fra en annen plass ikke alltid viser alle spesielle tilfeller. Husk å sjekke JavaDoc der den finnes, eksempelvis i Interfacet. 

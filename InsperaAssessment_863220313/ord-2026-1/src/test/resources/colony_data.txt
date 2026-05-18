@@ -1,0 +1,14 @@
+
+# COLONISTS
+C001,Alice Chen,ENGINEER,85,MODULE_A
+C002,Bob Martinez,PILOT,90,MODULE_A
+C003,Carol Williams,DOCTOR,80,MODULE_B
+C004,David Kim,BOTANIST,75,MODULE_B
+C005,Eva Schmidt,ENGINEER,88,MODULE_C
+C006,Frank O'Brien,PILOT,82,MODULE_C
+
+# CRISES
+
+OXYGEN_LEAK,MODULE_A,Minor leak in secondary valve
+ISOLATION_EVENT,MODULE_B,Communication blackout lasting 12 hours
+OXYGEN_LEAK,MODULE_C,Critical leak in main life support
